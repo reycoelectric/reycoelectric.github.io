@@ -51,12 +51,12 @@ projects, and institutional construction since 2004."
             <h3>{{ job.title }}</h3>
             {% assign summary = copy.hiring.summaries[job.slug] %}
             {% if summary %}<p>{{ summary }}</p>{% endif %}
+            {% if job.hourly_min and job.hourly_max %}
+            <strong>{{ site.data.pages.careers_index.featured.rate_note }}</strong>
+            {% elsif job.workplace %}
+            <strong>{{ job.workplace }}</strong>
+            {% endif %}
           </div>
-          {% if job.hourly_min and job.hourly_max %}
-          <strong>${{ job.hourly_min }}–${{ job.hourly_max }}/hr</strong>
-          {% elsif job.workplace %}
-          <strong class="workplace">{{ job.workplace }}</strong>
-          {% endif %}
           <span aria-hidden="true">→</span>
         </a>
       </li>

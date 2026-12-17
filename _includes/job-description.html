@@ -6,7 +6,7 @@
 <p>{{ page.type | escape }} · {{ page.location | escape }}</p>
 <p>{{ page.summary | escape }}</p>
 {%- if page.hourly_min and page.hourly_max %}
-<p>${{ page.hourly_min }}–${{ page.hourly_max }} per hour. {{ site.data.pages.careers_index.featured.extra_pay | escape }}{% if page.level == 'Service Tech' %} {{ site.data.pages.careers_index.featured.night_pay | escape }}{% endif %}</p>
+<p>${{ page.hourly_min }}–${{ page.hourly_max }} per hour. {{ site.data.pages.careers_index.featured.rate_note | escape }} {{ site.data.pages.careers_index.featured.extra_pay | escape }}{% if page.level == 'Service Tech' %} {{ site.data.pages.careers_index.featured.night_pay | escape }}{% endif %}</p>
 {%- endif %}
 {%- assign sections = 'responsibilities,requirements,nice_to_have' | split: ',' -%}
 {%- for section in sections %}

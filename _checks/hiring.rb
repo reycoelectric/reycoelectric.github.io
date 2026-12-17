@@ -56,6 +56,10 @@ jobs.each do |file|
   check(min <= max && salary.values_at("minValue", "maxValue", "unitText") == [min, max, "HOUR"], "#{role} salary mismatch")
   range = "$#{min}–$#{max}"
   check([careers, page, post["description"]].all? { |html| html.include?(range) }, "#{role} missing visible pay")
-  check(home.include?(range), "#{role} missing homepage pay") if job["featured_order"]
+  note = "Hourly rate commensurate with experience."
+  check([careers, page, post["description"]].all? { |html| html.include?(note) }, "#{role} missing pay qualifier")
+  next unless job["featured_order"]
+  card = home.scan(%r{<a\s+[^>]*>.*?</a>}m).find { |a| a.include?(%Q(href="#{url}")) }
+  check(card && card.include?(note) && !card.match?(/\$\s*\d/), "#{role} homepage must link to pay without showing amounts")
 end
 puts "Verified #{jobs.size} job records and their rendered links, dates, salary and job markup."
