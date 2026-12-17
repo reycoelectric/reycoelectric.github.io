@@ -1,5 +1,5 @@
 ---
-title: "Small Projects & Planned Upgrades"
+title: "Electrical Upgrades and Small Projects"
 nav_label: "Small Projects & Upgrades"
 slug: small-projects
 order: 2

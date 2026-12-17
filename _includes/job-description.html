@@ -1,0 +1,25 @@
+{%- comment -%}
+  Google requires the complete job description in HTML. Use the same fields,
+  headings, compensation and benefits as the visible job layout.
+{%- endcomment -%}
+{%- assign job_ui = site.data.ui.job_layout -%}
+<p>{{ page.type | escape }} · {{ page.location | escape }}</p>
+<p>{{ page.summary | escape }}</p>
+{%- if page.hourly_min and page.hourly_max %}
+<p>${{ page.hourly_min }}–${{ page.hourly_max }} per hour. {{ site.data.pages.careers_index.featured.extra_pay | escape }}{% if page.level == 'Service Tech' %} {{ site.data.pages.careers_index.featured.night_pay | escape }}{% endif %}</p>
+{%- endif %}
+{%- assign sections = 'responsibilities,requirements,nice_to_have' | split: ',' -%}
+{%- for section in sections %}
+  {%- if page[section].size > 0 %}
+    {%- assign label = section | append: '_label' -%}
+    <p><strong>{{ job_ui[label] | escape }}</strong></p>
+    <ul>{% for line in page[section] %}<li>{{ line | escape }}</li>{% endfor %}</ul>
+  {%- endif %}
+{%- endfor %}
+{{ page.content }}
+<p><strong>{{ job_ui.benefits_reminder_label | escape }}</strong></p>
+<ul>
+{%- for benefit in site.data.benefits %}
+  {%- unless page.track == 'office' and benefit.field_only %}<li>{{ benefit.label | escape }}</li>{% endunless %}
+{%- endfor %}
+</ul>

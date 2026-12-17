@@ -1,11 +1,15 @@
 ---
 title: "Electrical Estimator"
-location: "DMV Metro Area"
+location: "Hughesville, Maryland"
+work_locations:
+  - { city: "Hughesville", region: "MD" }
 type: "Full-time"
 level: "Estimating"
 track: "office"
 active: true
+date_posted: "2026-05-08"
 apply_url: "https://jobs.dover.com/Reyco%20Electrical%20Services,%20LLC/d0818cd9-ffcc-427b-8b40-0172c1fcf79c?rs=76643084"
+description: "Estimate commercial and federal electrical projects from Hughesville, MD. Review drawings, price materials and prepare bids for work across the DC metro area."
 summary: "Reyco bids a steady volume of commercial and federal work across the DC metro. We need an Estimator who can own a bid from drawing review through proposal delivery — not someone who hands off at takeoff. You'll work directly with the Chief Estimator and ownership, and your number is the number we go to market with."
 responsibilities:
   - "Perform takeoffs from drawings, specifications, addenda, and bid documents"

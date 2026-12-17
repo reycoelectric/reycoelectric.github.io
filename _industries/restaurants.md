@@ -1,5 +1,5 @@
 ---
-title: "Restaurants & QSR"
+title: "Restaurant Electrical Services"
 slug: restaurants
 description: "24/7 electrical service for restaurants and QSR in DC, Maryland & Virginia. Kitchen power, parking lot lighting and brand-standard buildouts delivered on schedule."
 order: 1

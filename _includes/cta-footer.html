@@ -8,20 +8,21 @@
     {% unless cta1_href contains 'tel:' or cta1_href contains 'http' %}
       {% assign cta1_first = cta1_href | slice: 0, 1 %}
       {% if cta1_first == '#' %}
-        {# Fragment-only: do not pass through relative_url or it becomes /#... (wrong page). #}
+        {% comment %}Keep fragment-only links on this page.{% endcomment %}
       {% else %}
         {% assign cta1_href = cta1_href | relative_url %}
       {% endif %}
     {% endunless %}
-    <a href="{{ cta1_href }}" {% if cta1_href contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %} class="{{ include.cta1_class | default: 'btn-brand' }}">
+    <a href="{{ cta1_href }}" {% if cta1_href contains '/careers/#openings' %}data-hiring-action="openings" data-placement="page_cta"{% endif %} {% if cta1_href contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %} class="{{ include.cta1_class | default: 'btn-brand' }}">
       {{ include.cta1_label | default: site.data.ui.nav.cta_default_label }}
     </a>
     {% if include.cta2_label %}
       {% assign cta2_href = include.cta2_url | default: '#' %}
-      {% unless cta2_href contains 'tel:' or cta2_href contains 'http' or cta2_href contains '#' %}
+      {% assign cta2_first = cta2_href | slice: 0, 1 %}
+      {% unless cta2_href contains 'tel:' or cta2_href contains 'http' or cta2_first == '#' %}
         {% assign cta2_href = cta2_href | relative_url %}
       {% endunless %}
-      <a href="{{ cta2_href }}" {% if cta2_href contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %} class="{{ include.cta2_class | default: 'btn-secondary' }}">
+      <a href="{{ cta2_href }}" {% if cta2_href contains '/careers/#openings' %}data-hiring-action="openings" data-placement="page_cta"{% endif %} {% if cta2_href contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %} class="{{ include.cta2_class | default: 'btn-secondary' }}">
         {{ include.cta2_label }}
       </a>
     {% endif %}
