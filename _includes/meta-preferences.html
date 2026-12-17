@@ -1,0 +1,19 @@
+<div id="meta-preferences" hidden>
+  <button type="button" id="meta-settings" aria-controls="meta-choice" aria-expanded="false"
+    class="text-sm text-white underline">Meta ad preferences</button>
+  <section id="meta-choice" role="region" aria-label="Meta ad preferences" hidden
+    style="position:fixed;bottom:1rem;left:1rem;right:1rem;max-width:34rem;max-height:75vh;overflow:auto;z-index:1000;padding:1.25rem;background:#fff;color:#292524;box-shadow:0 3px 25px #0003;border:1px solid #d6d3d1;text-align:left;font-size:1rem;line-height:1.5">
+    <strong>Allow Meta ad measurement?</strong>
+    <p style="margin:.5rem 0 1rem">
+      With your permission, we use the Meta Pixel and cookies to share page visits, device information
+      and clicks to our job board with Meta. Meta may match this activity to your account.
+      You can change your choice in the footer.
+      <a class="underline" href="https://www.facebook.com/policies/cookies/" target="_blank" rel="noopener noreferrer">Meta cookie policy</a>
+    </p>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <button type="button" id="meta-decline" style="padding:.5rem 1rem;border:1px solid currentColor">Decline</button>
+      <button type="button" id="meta-allow" style="padding:.5rem 1rem;border:1px solid currentColor">Allow</button>
+    </div>
+  </section>
+</div>
+<script defer src="{{ '/assets/js/meta-pixel.js' | relative_url }}"></script>
