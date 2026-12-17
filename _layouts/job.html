@@ -32,6 +32,14 @@ layout: default
         {% endif %}
       </div>
 
+      {% if page.hourly_min and page.hourly_max %}
+      <div class="mb-6">
+        {% include role-pay.html job=page %}
+        <p class="text-sm text-stone-600 mt-2">{{ site.data.pages.careers_index.featured.extra_pay }}{% if page.level == 'Service Tech' %} {{ site.data.pages.careers_index.featured.night_pay }}{% endif %}</p>
+        <a href="{{ page.apply_url }}" target="_blank" rel="noopener noreferrer" class="btn-brand mt-4">Apply now</a>
+      </div>
+      {% endif %}
+
       {% if page.summary %}
       <p class="text-stone-600 leading-relaxed text-base mb-10">{{ page.summary }}</p>
       {% endif %}

@@ -23,6 +23,10 @@
   <!-- ─── Styles ────────────────────────────────────────────────────────── -->
   <link rel="stylesheet" href="{{ '/assets/css/output.css' | absolute_url }}">
 
+  {% if page.stylesheet %}
+  <link rel="stylesheet" href="{{ page.stylesheet | relative_url }}">
+  {% endif %}
+
   <!-- ─── Favicons & Icons ──────────────────────────────────────────────── -->
   <!-- SVG favicon — works in all modern browsers -->
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/Icon.svg' | relative_url }}">

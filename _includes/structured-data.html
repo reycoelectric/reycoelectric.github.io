@@ -73,6 +73,18 @@
   "description": {{ page.summary | default: site.description | jsonify }},
   "datePosted": "{{ page.date_posted | default: site.time | date: '%Y-%m-%d' }}",
   "employmentType": "{% if page.type contains 'Part' %}PART_TIME{% else %}FULL_TIME{% endif %}",
+  {% if page.hourly_min and page.hourly_max %}
+  "baseSalary": {
+    "@type": "MonetaryAmount",
+    "currency": "USD",
+    "value": {
+      "@type": "QuantitativeValue",
+      "minValue": {{ page.hourly_min }},
+      "maxValue": {{ page.hourly_max }},
+      "unitText": "HOUR"
+    }
+  },
+  {% endif %}
   "directApply": true,
   "url": "{{ page.url | absolute_url }}",
   "hiringOrganization": {

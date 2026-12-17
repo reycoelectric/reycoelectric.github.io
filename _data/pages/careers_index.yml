@@ -1,59 +1,37 @@
 hero:
-  headline: "Build a Career,<br>Not Just a Job"
-  subhead: "Whether you're a Helper looking to start in the trades, a licensed journeyman who wants better pay and variety, or a project manager who wants to run real projects on professional systems — we're hiring across the board."
-  cta1: { label: "See Open Positions", url: "https://app.dover.com/jobs/reycoelectric" }
-  cta2: { label: "Why Reyco? →", url: "/careers/why-reyco/" }
+  label: "Now hiring"
+  headline: "Commercial electrician jobs"
+  subhead: "Full-time field work in Washington, DC, Maryland and Virginia."
+
+featured:
+  extra_pay: "Eligible employees can earn overtime, double time, on-call pay, bonuses or commissions."
+  night_pay: "Eligible service technicians can also earn a night differential."
+  shared_form: "Both roles use the same Dover application."
+  all_jobs: "See all openings"
+  board_url: "https://jobs.dover.com/reycoelectric"
 
 tracks_overview:
-  label: "Your Path"
-  headline: "Two Tracks. One Team."
-  subhead: "We offer 100% employer-paid health and dental, a 401(k) with 7% company contribution, paid training, and the kind of work that keeps things interesting. The details differ by role — that's why we've built two career paths."
+  label: "Careers at Reyco"
+  headline: "Field and office careers"
+  subhead: "Explore the work, training and career paths available at Reyco."
   field:
-    label: "Field Careers"
-    headline: "Build a Career with Your Hands"
-    text: "For electricians, apprentices, helpers, and anyone looking to get into the trades. A clear ladder through Mechanic, then two senior field paths (Service Tech or Foreman) at the same level, funded apprenticeship, and the variety of working on emergency calls, panel upgrades, and institutional projects — not the same outlet box every day."
-    cta: { label: "Explore Field Careers →", url: "/careers/field/" }
+    label: "Field"
+    headline: "Electrical trades"
+    text: "Start as a helper or apprentice and build your skills as a mechanic. Experienced electricians can lead project crews or run service calls."
+    cta: { label: "Explore field careers →", url: "/careers/field/" }
   office:
-    label: "Office & Professional"
-    headline: "Build the Business, Not Just Buildings"
-    text: "For project managers, estimators, account managers, and operations professionals. Real systems (BuildOps, AccuBid, QuickBooks), a strong project pipeline, and the chance to build something at a company that's scaling — not just maintaining."
-    cta: { label: "Explore Office Careers →", url: "/careers/office/" }
+    label: "Office"
+    headline: "Project and office teams"
+    text: "Estimate commercial projects, coordinate field work or manage customer accounts from Reyco’s office in Hughesville, Maryland."
+    cta: { label: "Explore office careers →", url: "/careers/office/" }
 
 benefits_snapshot:
-  label: "Pay & Benefits"
-  headline: "Pay & Benefits That Compete"
-  cta: { label: "Full benefits breakdown →", url: "/careers/why-reyco/" }
-
-work_overview:
-  label: "The Work"
-  headline: "Not the Same Job Every Day"
-  subhead: "One day you're troubleshooting at a restaurant. The next you're upgrading panels in a multifamily building. The week after, you're on a government campus."
-  types:
-    - "Emergency service calls"
-    - "Panel & riser upgrades"
-    - "Institutional projects"
-
-stats:
-  employees_label: "Employees"
-  active_accounts_label: "Active Accounts"
-  new_hq_title: "New HQ"
-  new_hq_size: "10,000 sq ft"
+  label: "Working at Reyco"
+  headline: "Pay and benefits"
+  cta: { label: "See full benefits →", url: "/careers/why-reyco/" }
 
 openings_section:
-  label: "Open Positions"
-  headline: "Current Openings"
-  no_openings_text: "No positions posted right now — check back soon or reach out directly."
-  view_details_label: "View Details"
+  headline: "More openings"
   apply_label: "Apply →"
-  footer_text: "Don't see the right role? We're always interested in strong people."
+  footer_text: "Have a question about a role?"
   contact_cta: { label: "Get in touch →", url: "/contact/" }
-
-employee_quote:
-  text: "I started as a Helper four years ago. Now I'm running my own crews. Dave actually cares about where you're going, not just what you can do today."
-  cite: "[Employee Name], Foreman"
-
-footer_cta:
-  headline: "Ready to join the team?"
-  subhead: "Two paths. One team. Competitive pay, real benefits, and a company that's been building since 2004."
-  cta1: { label: "Field Careers →", url: "/careers/field/" }
-  cta2: { label: "Office & Professional →", url: "/careers/office/" }
