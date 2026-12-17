@@ -1,9 +1,14 @@
 ---
 title: "Electrical Foreman"
 location: "Washington, DC, Maryland and Virginia"
+work_locations:
+  - { city: "Washington", region: "DC" }
+  - { region: "MD" }
+  - { region: "VA" }
 type: "Full-time"
 track: "field"
 active: true
+date_posted: "2026-05-22"
 apply_url: "https://jobs.dover.com/Reyco%20Electrical%20Services,%20LLC/3ed5941c-2b83-4fb1-af99-cef1b463ab06?rs=76643084"
 level: "Foreman"
 featured_order: 1
