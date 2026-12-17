@@ -55,6 +55,7 @@
 
     <div class="border-t border-stone-700 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-stone-500">
       <span>© {{ 'now' | date: "%Y" }} {{ ui.copyright_suffix }}</span>
+      {% include meta-preferences.html %}
       <span>{{ ui.compliance_label }}</span>
     </div>
   </div>
