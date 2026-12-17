@@ -54,6 +54,8 @@ projects, and institutional construction since 2004."
           </div>
           {% if job.hourly_min and job.hourly_max %}
           <strong>${{ job.hourly_min }}–${{ job.hourly_max }}/hr</strong>
+          {% elsif job.workplace %}
+          <strong class="workplace">{{ job.workplace }}</strong>
           {% endif %}
           <span aria-hidden="true">→</span>
         </a>

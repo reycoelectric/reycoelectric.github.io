@@ -1,12 +1,12 @@
 hero:
   label: "Now hiring"
-  headline: "Commercial electrician jobs"
-  subhead: "Full-time field work in Washington, DC, Maryland and Virginia."
+  headline: "Commercial electrical jobs"
+  subhead: "Join our field crews across DC, Maryland and Virginia or estimate projects in Hughesville, MD."
 
 featured:
   extra_pay: "Eligible employees can earn overtime, double time, on-call pay, bonuses or commissions."
   night_pay: "Eligible service technicians can also earn a night differential."
-  shared_form: "Both roles use the same Dover application."
+  shared_form: "Foremen and Service Technicians share one application. Estimators apply separately."
   all_jobs: "See all openings"
   board_url: "https://jobs.dover.com/reycoelectric"
 

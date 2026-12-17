@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Electrical Foreman and Service Technician Jobs in the DC Metro Area"
-description: "Join Reyco as an Electrical Foreman or Service Technician in DC, Maryland and Virginia. Compare hourly pay, benefits and job requirements, then apply online."
+title: "Electrical Foreman, Service Technician and Estimator Jobs"
+description: "Explore Electrical Foreman and Service Technician jobs across the DC metro area and an on-site Electrical Estimator opening in Hughesville, Maryland."
 stylesheet: /assets/css/careers.css
 ---
 {% assign copy = site.data.pages.careers_index %}
@@ -33,6 +33,8 @@ stylesheet: /assets/css/careers.css
         <h2 id="{{ job.slug }}">{{ job.title }}</h2>
         {% if job.hourly_min and job.hourly_max %}
           {% include role-pay.html job=job %}
+        {% elsif job.workplace %}
+          <p class="hiring-workplace">{{ job.workplace }}</p>
         {% endif %}
         <p class="hiring-description">{{ job.description }}</p>
         <div class="hiring-actions">
@@ -48,9 +50,13 @@ stylesheet: /assets/css/careers.css
       {% endfor %}
     </div>
     <div class="hiring-notes">
-      {% assign technicians = featured_jobs | where: 'level', 'Service Tech' %}
-      <p>{{ copy.featured.extra_pay }}{% if technicians.size > 0 %} {{ copy.featured.night_pay }}{% endif %}</p>
-      {% if featured_jobs.size == 2 and featured_jobs.first.apply_url and featured_jobs.first.apply_url == featured_jobs.last.apply_url %}
+      {% assign field_roles = featured_jobs | where: 'track', 'field' %}
+      {% assign technicians = field_roles | where: 'level', 'Service Tech' %}
+      {% assign estimators = featured_jobs | where: 'level', 'Estimating' %}
+      {% if field_roles.size > 0 %}
+      <p><strong>Field roles</strong> · {{ copy.featured.extra_pay }}{% if technicians.size > 0 %} {{ copy.featured.night_pay }}{% endif %}</p>
+      {% endif %}
+      {% if estimators.size > 0 and field_roles.size == 2 and field_roles.first.apply_url and field_roles.first.apply_url == field_roles.last.apply_url and estimators.first.apply_url != field_roles.first.apply_url %}
       <p>{{ copy.featured.shared_form }}</p>
       {% endif %}
     </div>

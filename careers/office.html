@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Office & Leadership Careers"
-description: "Join the Reyco office and leadership team as we scale a commercial electrical platform across the mid-Atlantic. Estimating, operations and management roles."
+title: "Electrical Estimating and Office Careers in Hughesville, MD"
+description: "Explore electrical estimating, project management and operations careers with Reyco in Hughesville, Maryland. See current openings and apply online."
 ---
 
 {% assign copy = site.data.pages.careers_office %}
@@ -10,6 +10,22 @@ description: "Join the Reyco office and leadership team as we scale a commercial
   headline=copy.hero.headline
   subhead=copy.hero.subhead
 %}
+
+<!-- Open positions (office / professional) -->
+<section id="openings" class="py-14 px-6 md:px-16 bg-stone-50">
+  <div class="max-w-7xl mx-auto">
+    <div class="section-label">{{ copy.openings_section.label }}</div>
+    <h2 class="text-2xl font-extrabold text-stone-800 tracking-tight mb-8">{{ copy.openings_section.headline }}</h2>
+    {% assign office_jobs = site.job_openings | where: "active", true | where: "track", "office" %}
+    {% for job in office_jobs %}
+      {% include job-row.html job=job placement="office" %}
+    {% else %}
+      <p class="text-stone-600">There are no office openings listed here right now.</p>
+      <a href="{{ '/careers/' | relative_url }}#openings" class="btn-primary mt-6"
+         data-hiring-action="openings" data-placement="office">See current openings</a>
+    {% endfor %}
+  </div>
+</section>
 
 <!-- Role profiles -->
 <section class="py-16 px-6 md:px-16 bg-white">
@@ -52,22 +68,6 @@ description: "Join the Reyco office and leadership team as we scale a commercial
       <p class="text-stone-600 text-sm leading-relaxed">{{ copy.operations_hire.text }}</p>
     </div>
     <a href="{{ copy.operations_hire.cta.url | relative_url }}" class="btn-primary text-sm px-5 py-2.5 shrink-0">{{ copy.operations_hire.cta.label }}</a>
-  </div>
-</section>
-
-<!-- Open positions (office / professional) -->
-<section id="openings" class="py-14 px-6 md:px-16 bg-stone-50">
-  <div class="max-w-7xl mx-auto">
-    <div class="section-label">{{ copy.openings_section.label }}</div>
-    <h2 class="text-2xl font-extrabold text-stone-800 tracking-tight mb-8">{{ copy.openings_section.headline }}</h2>
-    {% assign office_jobs = site.job_openings | where: "active", true | where: "track", "office" %}
-    {% for job in office_jobs %}
-      {% include job-row.html job=job placement="office" %}
-    {% else %}
-      <p class="text-stone-600">There are no office openings listed here right now.</p>
-      <a href="{{ '/careers/' | relative_url }}#openings" class="btn-primary mt-6"
-         data-hiring-action="openings" data-placement="office">See current openings</a>
-    {% endfor %}
   </div>
 </section>
 

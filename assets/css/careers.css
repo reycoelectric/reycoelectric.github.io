@@ -1,4 +1,4 @@
-/* The first two listings share a photo, but each can grow with its copy. */
+/* Featured roles share a hero and adapt to the available width. */
 .hiring {
   background: #f5f5f4;
   scroll-margin-top: 5rem;
@@ -64,14 +64,14 @@
 }
 .hiring-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 1.25rem;
 }
 .hiring-role {
   display: flex;
   flex-direction: column;
   background: white;
-  padding: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1rem, 2vw, 1.5rem);
   border-top: 4px solid #af1c0f;
   box-shadow: 0 2px 10px #1c191710;
 }
@@ -79,6 +79,11 @@
   font-size: clamp(1.45rem, 2.5vw, 2rem);
   line-height: 1.2;
   margin-bottom: .35rem;
+}
+.hiring-workplace {
+  font-weight: 800;
+  color: #af1c0f;
+  line-height: 1.75rem;
 }
 .hiring-description {
   margin: .75rem 0 1.25rem;
@@ -107,14 +112,23 @@
   line-height: 1.6;
 }
 #benefits { scroll-margin-top: 4rem; }
-@media (max-width: 46rem) {
+@media (min-width: 50rem) and (max-width: 63rem) {
+  .hiring-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .hiring-actions { gap: .25rem .7rem; }
+  .hiring-actions .btn-brand { padding-inline: .75rem; }
+}
+@media (max-width: 49.99rem) {
+  .hiring-grid { grid-template-columns: 1fr; }
+  .hiring-role h2 { font-size: 1.25rem; margin-bottom: .15rem; }
+  .hiring-role .hiring-description { display: none; }
+  .hiring-role .hiring-actions { margin-top: .5rem; }
+  .hiring-hero h1 { max-width: 26ch; font-size: 1.8rem; }
   .hiring-wrap { width: calc(100% - 2rem); }
   .hiring-hero { padding: 1.5rem 0 4.5rem; }
   .hiring-hero::after { background: linear-gradient(90deg, #141110ed, #14111096); }
   .hiring-region { font-size: 1rem; }
   .hiring-grid { gap: .875rem; }
-  .hiring-role { padding: 1rem; }
-  .hiring-description { font-size: .9375rem; margin: .5rem 0 .875rem; }
+  .hiring-role { padding: .875rem 1rem; }
   .hiring-actions { gap: .25rem 1rem; }
   .hiring-actions .btn-brand { padding: .65rem 1.1rem; }
 }
