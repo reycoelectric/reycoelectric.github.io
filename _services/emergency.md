@@ -1,5 +1,5 @@
 ---
-title: "24/7 Service & Emergency Response"
+title: "24/7 Commercial Electrical Emergency Service"
 nav_label: "24/7 Emergency Service"
 slug: emergency
 order: 1

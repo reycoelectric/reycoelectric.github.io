@@ -1,5 +1,5 @@
 ---
-title: "Institutional"
+title: "Electrical Services for Schools and Government Buildings"
 slug: government
 description: "Electrical contractor for schools, government and institutional buildings in DC, Maryland & Virginia. EMR 0.81, badged access and the safety record institutions require."
 order: 3
