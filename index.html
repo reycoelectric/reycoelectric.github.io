@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "24/7 Commercial Electrical Service | Reyco Electrical Services"
+stylesheet: /assets/css/home-hiring.css
+title: "Commercial Electricians in DC, Maryland & Virginia"
 description: "Reyco provides 24/7 commercial electrical service for DC, Maryland & Virginia. Emergency response, small
 projects, and institutional construction since 2004."
 ---
@@ -8,28 +9,62 @@ projects, and institutional construction since 2004."
 
 <!-- Hero -->
 <section class="relative">
-  <div class="bg-stone-700 h-[480px] md:h-[540px] overflow-hidden">
-    <img src="{{ '/assets/images/hero/homepage.png' | relative_url }}" alt="{{ copy.hero.headline | strip_html }}"
-      class="w-full h-full object-cover">
+  <div class="absolute inset-0 bg-stone-700 overflow-hidden">
+    <picture class="block w-full h-full">
+      <source type="image/webp"
+        srcset="{{ '/assets/images/hero/homepage-800.webp' | relative_url }} 800w, {{ '/assets/images/hero/homepage-1692.webp' | relative_url }} 1692w"
+        sizes="100vw">
+      <img src="{{ '/assets/images/hero/homepage.png' | relative_url }}" width="1692" height="930" alt="" fetchpriority="high" class="w-full h-full object-cover">
+    </picture>
   </div>
   <div
-    class="absolute inset-0 bg-gradient-to-r from-stone-900/90 via-stone-900/60 to-stone-900/20 flex items-end px-4 md:px-16 pb-10">
+    class="home-hero relative bg-gradient-to-r from-stone-900/90 via-stone-900/60 to-stone-900/20 flex items-end px-4 md:px-16 py-8 md:py-10">
     <div class="max-w-7xl mx-auto w-full">
       <div class="max-w-xl">
         <h1 class="text-white text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4">
           {{ copy.hero.headline }}
         </h1>
-        <p class="text-stone-300 text-base md:text-lg mb-8 max-w-md">
+        <p class="text-stone-100 text-base md:text-lg mb-6 max-w-md">
           {{ copy.hero.subhead }}
         </p>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <a href="{{ copy.hero.cta1.url | relative_url }}" class="btn-brand">{{ copy.hero.cta1.label }}</a>
-          <a href="{{ copy.hero.cta2.url | relative_url }}" class="btn-secondary">{{ copy.hero.cta2.label }}</a>
-        </div>
+        <a href="{{ copy.hero.cta1.url | relative_url }}" class="btn-brand w-full sm:w-auto">{{ copy.hero.cta1.label }}</a>
       </div>
     </div>
   </div>
 </section>
+
+{% assign featured_jobs = site.job_openings | where: "active", true | where_exp: "job", "job.featured_order != nil" | sort: "featured_order" %}
+{% if featured_jobs.size > 0 %}
+<section class="home-hiring px-4 md:px-16" aria-labelledby="home-hiring-title">
+  <div class="home-hiring-inner max-w-7xl mx-auto">
+    <header>
+      <h2 id="home-hiring-title">{{ copy.hiring.headline }}</h2>
+      <a href="{{ '/careers/' | relative_url }}#openings" data-hiring-action="openings" data-placement="home">
+        {{ copy.hiring.all }} <span aria-hidden="true">→</span>
+      </a>
+    </header>
+    <ul>
+      {% for job in featured_jobs %}
+      <li>
+        <a href="{{ job.url | relative_url }}" data-hiring-action="details" data-role="{{ job.slug }}" data-placement="home">
+          <div>
+            <h3>{{ job.title }}</h3>
+            {% assign summary = copy.hiring.summaries[job.slug] %}
+            {% if summary %}<p>{{ summary }}</p>{% endif %}
+          </div>
+          {% if job.hourly_min and job.hourly_max %}
+          <strong>${{ job.hourly_min }}–${{ job.hourly_max }}/hr</strong>
+          {% elsif job.workplace %}
+          <strong class="workplace">{{ job.workplace }}</strong>
+          {% endif %}
+          <span aria-hidden="true">→</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
 
 <!-- Trust Bar -->
 {% include trust-bar.html %}
@@ -49,7 +84,7 @@ projects, and institutional construction since 2004."
       <div class="border-2 border-stone-200 flex flex-col hover:border-reyco-red-300 transition-colors group">
         <div class="h-48 overflow-hidden">
           {% if service.hero_image %}
-          <img src="{{ service.hero_image | relative_url }}" alt="{{ service.title }}"
+          <img src="{{ service.hero_image | relative_url }}" alt="" loading="lazy" decoding="async"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
           {% else %}
           <div class="photo-placeholder w-full h-full"></div>
@@ -62,9 +97,7 @@ projects, and institutional construction since 2004."
             <a href="{{ '/contact/' | relative_url }}" class="btn-primary text-xs px-4 py-2 text-center">Request
               Service</a>
             <a href="{{ service.url | relative_url }}"
-              class="text-xs font-bold text-reyco-red-700 uppercase tracking-wide hover:text-reyco-red-600 text-center sm:text-right">Learn
-              More
-              →</a>
+              class="text-xs font-bold text-reyco-red-700 uppercase tracking-wide hover:text-reyco-red-600 text-center sm:text-right" aria-label="Learn more about {{ service.nav_label | escape }}">Learn more →</a>
           </div>
         </div>
       </div>
@@ -104,14 +137,14 @@ projects, and institutional construction since 2004."
         {{ copy.careers_teaser.text | markdownify | strip_html }}
       </p>
       <div class="flex flex-col sm:flex-row gap-3">
-        <a href="{{ copy.careers_teaser.cta1.url | relative_url }}" class="btn-brand">{{ copy.careers_teaser.cta1.label
+        <a href="{{ copy.careers_teaser.cta1.url | relative_url }}" data-hiring-action="openings" data-placement="home" class="btn-brand">{{ copy.careers_teaser.cta1.label
           }}</a>
-        <a href="{{ copy.careers_teaser.cta2.url | relative_url }}" class="btn-primary">{{
+        <a href="{{ copy.careers_teaser.cta2.url | relative_url }}" data-hiring-action="openings" data-placement="home" class="btn-primary">{{
           copy.careers_teaser.cta2.label }}</a>
       </div>
     </div>
     <div class="grid grid-cols-2 gap-4">
-      <div class="bg-white border-2 border-stone-200 p-5">
+      <div class="bg-white border-2 border-stone-200 p-5 col-span-2">
         <div class="text-xs font-bold text-reyco-red-700 uppercase tracking-widest mb-2">{{
           copy.careers_teaser.track.label }}</div>
         <div class="text-sm font-extrabold text-stone-800 mb-1">{{ copy.careers_teaser.track.headline }}</div>
@@ -144,7 +177,7 @@ projects, and institutional construction since 2004."
       <a href="{{ industry.url | relative_url }}"
         class="border-t-4 {{ industry.accent }} bg-white shadow-sm hover:shadow-md p-5 flex flex-col gap-2 transition-all group">
         <div class="font-extrabold text-stone-800 text-sm group-hover:text-reyco-red-700 transition-colors">{{
-          industry.title }}</div>
+          industry.nav_label }}</div>
         {% if industry.subhead %}<div class="text-xs text-stone-500 leading-snug line-clamp-2">{{ industry.subhead }}
         </div>{% endif %}
         <div class="text-xs font-bold text-reyco-red-700 mt-auto pt-2">Learn more →</div>

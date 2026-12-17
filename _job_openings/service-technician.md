@@ -1,12 +1,21 @@
 ---
-title: "Service Technician"
-location: "DMV Metro Area"
+title: "Electrical Service Technician"
+location: "Washington, DC, Maryland and Virginia"
+work_locations:
+  - { city: "Washington", region: "DC" }
+  - { region: "MD" }
+  - { region: "VA" }
 type: "Full-time"
-level: "Service Tech"
 track: "field"
 active: true
-apply_url: "https://app.dover.com/apply/Reyco%20Electrical%20Services,%20LLC/fcaf9f0d-2380-4946-b9cf-a16becda348d"
-summary: "Reyco's service team handles the commercial electrical work that can't wait — restaurants, multifamily buildings, government facilities, and institutional clients across DC, Maryland, and Virginia. As a Service Technician, you'll troubleshoot and repair a wide range of commercial electrical systems, work directly with facility managers, and document everything through our BuildOps tablet workflow. This is not factory work. One day you're at a restaurant at 7 AM, the next you're at a multifamily building, the week after you're on a government campus. If you want variety and want to be trusted with real responsibility, this is the role."
+date_posted: "2026-05-22"
+apply_url: "https://jobs.dover.com/Reyco%20Electrical%20Services,%20LLC/3ed5941c-2b83-4fb1-af99-cef1b463ab06?rs=76643084"
+level: "Service Tech"
+featured_order: 2
+hourly_min: 42
+hourly_max: 54
+description: "Run commercial service calls, troubleshoot electrical faults and walk customers through repairs in occupied buildings."
+summary: "You'll handle scheduled and emergency electrical calls at restaurants, apartment buildings and government facilities. You'll diagnose the problem, explain options to the customer, make repairs and record the work in BuildOps."
 responsibilities:
   - "Respond to emergency service calls across the DMV metro area"
   - "Troubleshoot and repair panels, circuits, breakers, and branch wiring"
@@ -16,14 +25,15 @@ responsibilities:
   - "Identify upgrade opportunities and communicate findings to account managers"
   - "Maintain assigned take-home vehicle in clean, road-ready condition; keep tools and materials organized, inventoried, and secured at all times"
 requirements:
-  - "Journeyman electrician license or actively working toward it"
-  - "5+ years of electrical experience"
-  - "Experience troubleshooting under time pressure (emergency service background preferred)"
-  - "Valid driver's license with clean record"
-  - "Ability to work on-call rotation (on-call and backup-on-call weeks rotate through the team)"
-  - "Comfortable with tablet-based work order and scheduling systems"
+  - "At least six years of commercial electrical experience, including independent project or service work"
+  - "A Maryland or DC journeyman electrician license or equivalent through reciprocity"
+  - "Working knowledge of the National Electrical Code"
+  - "A valid driver's license, a clean driving record and a full set of hand tools"
+  - "Ability to troubleshoot independently and explain repair options to customers"
+  - "Availability for the on-call rotation"
+  - "Comfort using a tablet to document work, materials and time"
 nice_to_have:
-  - "Experience with restaurant, multifamily, or institutional facilities"
+  - "Experience with restaurants, multifamily buildings or institutional facilities"
   - "Familiarity with BuildOps or similar field service software"
-  - "DC, MD, or VA electrical license"
+  - "OSHA 30 training or a master electrician license"
 ---

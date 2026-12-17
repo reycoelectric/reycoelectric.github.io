@@ -1,14 +1,17 @@
 {% assign ui = site.data.ui.nav %}
+{% assign open_jobs = site.job_openings | where: "active", true %}
+{% assign hiring_label = ui.careers %}
+{% if open_jobs.size > 0 %}{% assign hiring_label = ui.hiring %}{% endif %}
 <nav class="sticky top-0 z-50 bg-white border-b-2 border-stone-200 px-4 md:px-6">
   <div class="max-w-7xl mx-auto py-3 flex items-center justify-between">
 
     <!-- Logo -->
-    <a href="{{ '/' | relative_url }}" class="shrink-0">
-      <img src="{{ '/assets/logo/Mark.svg' | relative_url }}" alt="{{ site.title }}" class="h-8 w-auto">
+    <a href="{{ '/' | relative_url }}" class="min-w-0 mr-4">
+      <img src="{{ '/assets/logo/Mark.svg' | relative_url }}" alt="{{ site.title }}" class="w-40 sm:w-56 h-auto">
     </a>
 
     <!-- Desktop nav -->
-    <div class="hidden md:flex items-center gap-6 text-[11px] font-bold text-stone-600 tracking-wide uppercase">
+    <div class="hidden lg:flex items-center gap-6 text-[11px] font-bold text-stone-600 tracking-wide uppercase">
       <a href="{{ '/about/' | relative_url }}" class="hover:text-stone-900 transition-colors">{{ ui.about }}</a>
 
       <!-- Services dropdown -->
@@ -58,31 +61,30 @@
           </a>
         </div>
       </div>
-      <!-- Careers dropdown -->
+      <!-- The label itself opens Careers on click, touch or keyboard. -->
       <div class="relative group">
-        <button class="flex items-center gap-1 hover:text-stone-900 transition-colors py-1 uppercase"
-          aria-haspopup="true">
-          {{ ui.careers }} <span class="text-[9px] mt-px">▾</span>
-        </button>
-        <div class="absolute top-full left-0 mt-1 w-56 bg-white border-2 border-stone-200 shadow-lg
-                    opacity-0 invisible translate-y-1
-                    group-hover:opacity-100 group-hover:visible group-hover:translate-y-0
-                    transition-all duration-150 z-50">
+        <a href="{{ '/careers/' | relative_url }}#openings" data-hiring-action="openings" data-placement="nav"
+          class="block py-2 text-reyco-red-700 hover:text-reyco-red-900 whitespace-nowrap">
+          {{ hiring_label }} <span aria-hidden="true" class="text-[9px]">▾</span>
+        </a>
+        <div class="absolute top-full left-0 w-56 bg-white border-2 border-stone-200 shadow-lg normal-case
+                    invisible group-hover:visible group-focus-within:visible z-50">
+          {% assign nav_jobs = open_jobs | where_exp: "job", "job.featured_order != nil" | sort: "featured_order" %}
+          {% for job in nav_jobs %}
+          <a href="{{ job.url | relative_url }}" data-hiring-action="details" data-role="{{ job.slug }}" data-placement="nav"
+            class="block px-4 py-3 border-b border-stone-100 hover:bg-stone-50">{{ job.title }}</a>
+          {% endfor %}
+          <a href="{{ '/careers/' | relative_url }}#openings" data-hiring-action="openings" data-placement="nav"
+            class="block px-4 py-3 text-reyco-red-700 hover:bg-reyco-red-50">{{ ui.openings }}</a>
           <a href="{{ '/careers/why-reyco/' | relative_url }}"
-            class="block px-4 py-3 text-[11px] text-stone-600 hover:bg-stone-50 hover:text-stone-900 normal-case font-semibold border-b border-stone-100">
-            {{ ui.why_reyco }}
-          </a>
-          <a href="https://app.dover.com/jobs/reycoelectric" target="_blank" rel="noopener noreferrer"
-            class="block px-4 py-3 text-[11px] text-reyco-red-700 hover:bg-reyco-red-50 font-bold normal-case">
-            {{ ui.openings }}
-          </a>
+            class="block px-4 py-3 hover:bg-stone-50 font-semibold">{{ ui.why_reyco }}</a>
         </div>
       </div>
       <a href="{{ '/contact/' | relative_url }}" class="hover:text-stone-900 transition-colors">{{ ui.contact }}</a>
     </div>
 
     <!-- Right: phone + CTA -->
-    <div class="hidden md:flex items-center gap-4">
+    <div class="hidden lg:flex items-center gap-4">
       <a href="tel:{{ site.phone_link }}"
         class="text-xs font-bold text-stone-800 hover:text-reyco-red-700 transition-colors">
         {{ site.phone }}
@@ -90,9 +92,12 @@
       <a href="{{ '/contact/' | relative_url }}" class="btn-primary text-xs px-4 py-2">{{ ui.request_service_cta }}</a>
     </div>
 
+    <a href="{{ '/careers/' | relative_url }}#openings" data-hiring-action="openings" data-placement="nav"
+      class="lg:hidden ml-auto py-3 px-2 text-xs font-bold text-reyco-red-700 whitespace-nowrap">{{ hiring_label }}</a>
+
     <!-- Mobile hamburger -->
-    <button id="mobile-menu-btn" class="md:hidden p-2 text-stone-700 hover:text-stone-900" aria-label="Open menu"
-      aria-expanded="false">
+    <button id="mobile-menu-btn" class="lg:hidden p-2 text-stone-700 hover:text-stone-900" aria-label="Open menu"
+      aria-controls="mobile-menu" aria-expanded="false">
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"
         stroke-linecap="round">
         <line x1="2" y1="5" x2="20" y2="5" />
@@ -103,7 +108,7 @@
   </div>
 
   <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-stone-200 bg-white px-4 py-6 space-y-4">
+  <div id="mobile-menu" class="hidden lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-stone-200 bg-white px-4 py-6 space-y-4">
     <a href="{{ '/about/' | relative_url }}"
       class="block py-2 text-sm font-semibold text-stone-700 hover:text-stone-900">{{ ui.about }}</a>
     <div class="py-2">
@@ -130,8 +135,9 @@
     <div class="py-2">
       <div class="text-sm font-semibold text-stone-700 mb-2">{{ ui.careers }}</div>
       <div class="pl-4 space-y-1">
+        <a href="{{ '/careers/' | relative_url }}#openings" data-hiring-action="openings" data-placement="nav"
+          class="block py-1.5 text-sm text-reyco-red-700 font-bold">{{ ui.openings }}</a>
         <a href="{{ '/careers/why-reyco/' | relative_url }}" class="block py-1.5 text-sm text-stone-600 hover:text-stone-900">{{ ui.why_reyco }}</a>
-        <a href="https://app.dover.com/jobs/reycoelectric" target="_blank" rel="noopener noreferrer" class="block py-1.5 text-sm text-reyco-red-700 font-bold">{{ ui.openings }}</a>
       </div>
     </div>
     <a href="{{ '/contact/' | relative_url }}"

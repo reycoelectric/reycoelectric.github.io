@@ -1,8 +1,15 @@
 hero:
-  headline: "Keeping the Lights On for<br>DC, Maryland & Virginia"
+  headline: "Keeping the Lights On for DC, Maryland & Virginia"
   subhead: "24/7 commercial electrical service and institutional construction for the facilities that can't afford downtime. Since 2004."
   cta1: { label: "Request Service →", url: "/contact/" }
-  cta2: { label: "Join Our Team →", url: "/careers/" }
+
+hiring:
+  headline: "Now hiring"
+  all: "All openings"
+  summaries:
+    electrical-foreman: "Lead a project crew."
+    service-technician: "Run commercial service calls."
+    electrical-estimator: "Bid commercial and federal work."
 
 services_overview:
   headline: "Full-Service Commercial Electrical"
@@ -18,17 +25,16 @@ about_teaser:
   cta: { label: "Our Story →", url: "/about/" }
 
 careers_teaser:
-  label: "We're Hiring"
-  headline: "Build a Career, Not Just a Job"
+  label: "Careers at Reyco"
+  headline: "Build your electrical career"
   text: |
-    Whether you're looking to start in the trades, grow as a licensed journeyman, or run projects on professional
-    systems — we're hiring. Real benefits, competitive pay, and stability since 2004.
+    Train as an apprentice, solve electrical problems in the field or support our crews from the office in Hughesville, Maryland.
   cta1: { label: "Field Careers →", url: "/careers/field/" }
   cta2: { label: "Office & Professional →", url: "/careers/office/" }
   track:
     label: "Field"
     headline: "Two senior paths, same level"
-    text: "Helper through Mechanic, then service leadership or crew leadership — not a step from one to the other. Funded apprenticeship. Real variety of work."
+    text: "Experienced electricians can lead a project crew as a foreman or work directly with customers as a service technician."
   benefits:
     - { number: "100%", label: "Employer-paid health" }
     - { number: "7%", label: "401(k) contribution" }

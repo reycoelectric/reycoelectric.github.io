@@ -1,5 +1,5 @@
 ---
-title: "Healthcare & Critical Facilities"
+title: "Electrical Services for Healthcare and Critical Facilities"
 slug: healthcare
 description: "Commercial electrical for hospitals, clinics and critical facilities in DC, Maryland & Virginia. Generator backup, UPS and code-compliant critical power from a team with an EMR of 0.81."
 order: 5

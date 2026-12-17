@@ -1,6 +1,6 @@
 {%- comment -%}
   JSON-LD structured data. Included from head.html.
-  - Every page: ElectricalContractor (LocalBusiness) describing the company.
+  - Every page: Electrician (LocalBusiness) describing the company.
   - Service pages: Service. Job pages: JobPosting (active roles only).
   Business data comes from _config.yml so there is one source of truth.
 {%- endcomment -%}
@@ -8,7 +8,7 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ElectricalContractor",
+  "@type": "Electrician",
   "@id": "{{ '/#organization' | absolute_url }}",
   "name": "Reyco Electrical Services",
   "legalName": "Reyco Electrical Services, LLC",
@@ -64,32 +64,62 @@
 }
 </script>
 {%- endif %}
-{%- if page.collection == 'job_openings' and page.active %}
+{%- comment -%}
+  JobPosting is optional. To enable it, confirm the original employer posting date
+  (date_posted: "YYYY-MM-DD") and reporting locations in the job front matter.
+  Do not infer dates from builds or locations from the office address.
+{%- endcomment -%}
+{%- if page.collection == 'job_openings' and page.active == true and page.date_posted and page.work_locations.size > 0 -%}
+  {%- assign posted = page.date_posted | date: '%Y-%m-%d' -%}
+  {%- assign today = site.time | date: '%Y-%m-%d' -%}
+  {%- comment -%}Liquid returns the input unchanged for unparseable dates. Verify both formats.{%- endcomment -%}
+  {%- assign ordinal = page.date_posted | date: '%j' -%}
+  {%- assign locations = page.work_locations | where_exp: "loc", "loc.region != nil and loc.region != empty" -%}
+  {%- if posted.size == 10 and ordinal.size == 3 and posted == page.date_posted and posted <= today and locations.size == page.work_locations.size and page.apply_url and page.apply_url != empty and page.summary and page.summary != empty -%}
+  {%- capture description -%}{% include job-description.html %}{%- endcapture %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": {{ page.title | jsonify }},
-  "description": {{ page.summary | default: site.description | jsonify }},
-  "datePosted": "{{ page.date_posted | default: site.time | date: '%Y-%m-%d' }}",
-  "employmentType": "{% if page.type contains 'Part' %}PART_TIME{% else %}FULL_TIME{% endif %}",
-  "directApply": true,
-  "url": "{{ page.url | absolute_url }}",
+  "description": {{ description | strip | jsonify | replace: '</', '<\/' }},
+  "datePosted": {{ posted | jsonify }},
+  {% if page.type == 'Part-time' or page.type == 'Full-time' %}
+  "employmentType": "{% if page.type == 'Part-time' %}PART_TIME{% else %}FULL_TIME{% endif %}",
+  {% endif %}
+  {% if page.hourly_min and page.hourly_max %}
+  "baseSalary": {
+    "@type": "MonetaryAmount",
+    "currency": "USD",
+    "value": {
+      "@type": "QuantitativeValue",
+      "minValue": {{ page.hourly_min }},
+      "maxValue": {{ page.hourly_max }},
+      "unitText": "HOUR"
+    }
+  },
+  {% endif %}
+  "url": {{ page.url | absolute_url | jsonify }},
   "hiringOrganization": {
     "@type": "Organization",
     "name": "Reyco Electrical Services",
     "sameAs": "{{ '/' | absolute_url }}",
     "logo": "{{ '/assets/apple-touch-icon.png' | absolute_url }}"
   },
-  "jobLocation": {
-    "@type": "Place",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Hughesville",
-      "addressRegion": "MD",
-      "addressCountry": "US"
-    }
-  }
+  "jobLocation": [
+    {% for location in page.work_locations %}
+    {
+      "@type": "Place",
+      "address": {
+        "@type": "PostalAddress",
+        {% if location.city %}"addressLocality": {{ location.city | jsonify }},{% endif %}
+        "addressRegion": {{ location.region | jsonify }},
+        "addressCountry": "US"
+      }
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
 }
 </script>
+  {%- endif %}
 {%- endif %}

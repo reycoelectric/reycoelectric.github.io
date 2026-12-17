@@ -221,7 +221,7 @@ layout: default
         </div>
         <div class="px-4 py-3 flex items-center justify-between">
           <span class="text-xs font-bold text-stone-500 uppercase tracking-wide">{{ ui.facts.service_area }}</span>
-          <span class="text-xs font-extrabold text-stone-800">{{ ui.facts.service_area_val }}</span>
+          <span class="text-xs font-extrabold text-stone-800"><a class="underline" href="{{ '/service-area/' | relative_url }}">{{ ui.facts.service_area_val }}</a></span>
         </div>
         <div class="px-4 py-3 flex items-center justify-between">
           <span class="text-xs font-bold text-stone-500 uppercase tracking-wide">{{ ui.facts.safety }}</span>

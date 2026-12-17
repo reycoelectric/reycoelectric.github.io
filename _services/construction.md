@@ -1,9 +1,9 @@
 ---
-title: "Contract & Construction"
+title: "Commercial Electrical Construction"
 nav_label: "Contract & Construction"
 slug: construction
 order: 3
-description: "Infrastructure projects for institutional and government clients"
+description: "Electrical infrastructure upgrades and construction for government and institutional facilities in DC, Maryland and Virginia."
 headline: "When the Job Demands More"
 overview: "Reyco specializes in high-stakes electrical infrastructure for institutional clients, general contractors, and portfolio owners who demand precision and reliability. We excel in complex environments that require rigorous project management, professional estimating, and specialized crews with high-security credentials. By selectively managing our construction pipeline, we ensure that our top-tier talent is fully dedicated to your project’s success, delivering institutional-grade quality without the risk of overextension."
 what_we_handle:

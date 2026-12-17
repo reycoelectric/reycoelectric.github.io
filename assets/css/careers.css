@@ -1,0 +1,134 @@
+/* Featured roles share a hero and adapt to the available width. */
+.hiring {
+  background: #f5f5f4;
+  scroll-margin-top: 5rem;
+}
+.hiring-wrap {
+  width: min(70rem, 100% - 3rem);
+  margin-inline: auto;
+}
+.hiring-hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(2rem, 5vw, 4rem) 0 6rem;
+  background: #1c1917;
+  color: #fff;
+}
+.hiring-hero img,
+.hiring-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  z-index: -2;
+}
+.hiring-hero::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(20,17,16,.96), rgba(20,17,16,.76) 44%, rgba(20,17,16,.12));
+}
+.hiring-label {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-weight: 800;
+}
+.hiring-label::before {
+  content: "";
+  width: 2rem;
+  height: .25rem;
+  background: #ef4936;
+}
+.hiring-hero h1 {
+  color: inherit;
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  letter-spacing: -.04em;
+  line-height: 1.05;
+  margin: .75rem 0;
+  max-width: 17ch;
+  text-wrap: balance;
+}
+.hiring-region {
+  font-size: 1.125rem;
+  max-width: 33rem;
+}
+.hiring-body {
+  position: relative;
+  margin-top: -3rem;
+  padding-bottom: 2rem;
+}
+.hiring-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
+}
+.hiring-role {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-top: 4px solid #af1c0f;
+  box-shadow: 0 2px 10px #1c191710;
+}
+.hiring-role h2 {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  line-height: 1.2;
+  margin-bottom: .35rem;
+}
+.hiring-workplace {
+  font-weight: 800;
+  color: #af1c0f;
+  line-height: 1.75rem;
+}
+.hiring-description {
+  margin: .75rem 0 1.25rem;
+  max-width: 48ch;
+}
+.hiring-actions,
+.hiring-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  align-items: center;
+  font-weight: 700;
+  font-size: .9375rem;
+}
+.hiring-actions { margin-top: auto; }
+.hiring-actions .btn-brand { font-size: 1rem; }
+.hiring-link, .hiring-links a {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  padding-block: .65rem;
+}
+.hiring-link:hover, .hiring-links a:hover { color: #af1c0f; }
+.hiring-notes {
+  font-size: .9375rem;
+  margin: 1.25rem 0 .5rem;
+  line-height: 1.6;
+}
+#benefits { scroll-margin-top: 4rem; }
+@media (min-width: 50rem) and (max-width: 63rem) {
+  .hiring-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .hiring-actions { gap: .25rem .7rem; }
+  .hiring-actions .btn-brand { padding-inline: .75rem; }
+}
+@media (max-width: 49.99rem) {
+  .hiring-grid { grid-template-columns: 1fr; }
+  .hiring-role h2 { font-size: 1.25rem; margin-bottom: .15rem; }
+  .hiring-role .hiring-description { display: none; }
+  .hiring-role .hiring-actions { margin-top: .5rem; }
+  .hiring-hero h1 { max-width: 26ch; font-size: 1.8rem; }
+  .hiring-wrap { width: calc(100% - 2rem); }
+  .hiring-hero { padding: 1.5rem 0 4.5rem; }
+  .hiring-hero::after { background: linear-gradient(90deg, #141110ed, #14111096); }
+  .hiring-region { font-size: 1rem; }
+  .hiring-grid { gap: .875rem; }
+  .hiring-role { padding: .875rem 1rem; }
+  .hiring-actions { gap: .25rem 1rem; }
+  .hiring-actions .btn-brand { padding: .65rem 1.1rem; }
+}

@@ -1,5 +1,5 @@
 ---
-title: "Retail"
+title: "Retail Electrical Services"
 slug: retail
 description: "Electrical for retail stores in DC, Maryland & Virginia: store buildouts, signage and lighting circuits, and ongoing 24/7 service for single and multi-location operators."
 order: 4
