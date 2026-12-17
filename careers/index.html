@@ -31,8 +31,10 @@ stylesheet: /assets/css/careers.css
       {% for job in featured_jobs %}
       <article class="hiring-role" aria-labelledby="{{ job.slug }}">
         <h2 id="{{ job.slug }}">{{ job.title }}</h2>
+        {% assign details_label = "Job details" %}
         {% if job.hourly_min and job.hourly_max %}
-          {% include role-pay.html job=job %}
+          <p class="text-sm font-semibold text-reyco-red-700">{{ copy.featured.rate_note }}</p>
+          {% assign details_label = "Pay & details" %}
         {% elsif job.workplace %}
           <p class="hiring-workplace">{{ job.workplace }}</p>
         {% endif %}
@@ -44,7 +46,7 @@ stylesheet: /assets/css/careers.css
              aria-label="Apply now for {{ job.title }} on Dover">Apply now <span aria-hidden="true">↗</span></a>
           {% endif %}
           <a data-hiring-action="details" data-role="{{ job.slug }}" data-placement="careers"
-             href="{{ job.url | relative_url }}" class="hiring-link" aria-label="Job details for {{ job.title }}">Job details</a>
+             href="{{ job.url | relative_url }}" class="hiring-link" aria-label="{{ details_label | escape }} for {{ job.title }}">{{ details_label | escape }}</a>
         </div>
       </article>
       {% endfor %}

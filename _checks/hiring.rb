@@ -21,6 +21,8 @@ end
 home = read("_site/index.html").split("<main>").last.split("</main>").first
 careers = read("_site/careers/index.html")
 check(postings(home).empty? && postings(careers).empty?, "JobPosting belongs only on a job detail page")
+listings = Dir["_site/**/*.html"].reject { |path| path.start_with?("_site/careers/jobs/") }
+listing_text = listings.to_h { |path| [path, CGI.unescapeHTML(read(path))] }
 jobs = Dir["_job_openings/*.md"]
 check(!jobs.empty?, "No job sources found")
 jobs.each do |file|
@@ -55,9 +57,17 @@ jobs.each do |file|
   salary = post.dig("baseSalary", "value")
   check(min <= max && salary.values_at("minValue", "maxValue", "unitText") == [min, max, "HOUR"], "#{role} salary mismatch")
   range = "$#{min}–$#{max}"
-  check([careers, page, post["description"]].all? { |html| html.include?(range) }, "#{role} missing visible pay")
+  listing_text.each do |path, html|
+    check(!html.match?(/\$\s*#{min}\s*[–—-]\s*\$?\s*#{max}\b/), "#{role} pay range appears on #{path}")
+  end
+  body = page.split("<main>").last.split("</main>").first
+  check([body, post["description"]].all? { |html| html.include?(range) }, "#{role} missing visible or structured pay")
   note = "Hourly rate commensurate with experience."
-  check([careers, page, post["description"]].all? { |html| html.include?(note) }, "#{role} missing pay qualifier")
+  track = read("_site/careers/#{job.fetch("track")}/index.html")
+  [careers, track, body, post["description"]].each do |html|
+    check(html.include?(note), "#{role} missing pay qualifier")
+  end
+  check(track.include?(%Q(href="#{url}")), "#{role} missing pay details link on track page")
   next unless job["featured_order"]
   card = home.scan(%r{<a\s+[^>]*>.*?</a>}m).find { |a| a.include?(%Q(href="#{url}")) }
   check(card && card.include?(note) && !card.match?(/\$\s*\d/), "#{role} homepage must link to pay without showing amounts")

@@ -16,7 +16,7 @@ We're growing, and we're looking for people to grow with us. This isn't a post a
 
 Our senior electricians choose between two kinds of work. **Electrical Foremen** lead project crews, plan installations and train apprentices. **Electrical Service Technicians** troubleshoot problems at customer sites, explain repairs and run service calls independently.
 
-[See current openings and hourly ranges](/careers/#openings). Explore [field careers](/careers/field/) for training and apprenticeships or [office careers](/careers/office/) for estimating and project support.
+[See current openings](/careers/#openings). Explore [field careers](/careers/field/) for training and apprenticeships or [office careers](/careers/office/) for estimating and project support.
 
 ## Pay and Benefits
 
