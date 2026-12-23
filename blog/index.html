@@ -19,7 +19,7 @@ description: "Practical insights on commercial electrical service, safety, and f
       <article class="border-2 border-stone-200 hover:border-reyco-red-300 transition-colors flex flex-col">
         {% if post.hero_image %}
         <div class="h-48 overflow-hidden">
-          <img src="{{ post.hero_image | relative_url }}" alt="{{ post.title }}" class="w-full h-full object-cover">
+          {% include photo.html src=post.hero_image alt=post.title class="w-full h-full object-cover" sizes="(min-width: 768px) 50vw, 100vw" %}
         </div>
         {% else %}
         <div class="photo-placeholder h-48"></div>

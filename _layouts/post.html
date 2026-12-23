@@ -32,7 +32,7 @@ layout: default
 
   {% if page.hero_image %}
   <div class="mb-10 -mx-6 md:-mx-8">
-    <img src="{{ page.hero_image | relative_url }}" alt="{{ page.title }}" class="w-full h-64 object-cover">
+    {% include photo.html src=page.hero_image alt=page.title class="w-full h-64 object-cover" sizes="(min-width: 768px) 768px, 100vw" eager=true %}
   </div>
   {% endif %}
 

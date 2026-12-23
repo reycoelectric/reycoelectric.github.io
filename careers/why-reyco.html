@@ -52,8 +52,7 @@ subhead=copy.hero.subhead
         copy.training_growth.cta.label }}</a>
     </div>
     <div class="h-72 overflow-hidden">
-      <img src="{{ '/assets/images/careers/training.png' | relative_url }}"
-        alt="Experienced electrician mentoring an apprentice" class="w-full h-full object-cover">
+      {% include photo.html src="/assets/images/careers/training.webp" alt="Experienced electrician mentoring an apprentice" class="w-full h-full object-cover" sizes="(min-width: 768px) 50vw, 100vw" %}
     </div>
   </div>
 </section>
@@ -79,7 +78,7 @@ subhead=copy.hero.subhead
       {% for work in copy.work_variety.types %}
       <div>
         <div class="h-24 mb-2 overflow-hidden">
-          <img src="{{ work.image | relative_url }}" alt="{{ work.label }}" class="w-full h-full object-cover">
+          {% include photo.html src=work.image alt=work.label class="w-full h-full object-cover" sizes="(min-width: 768px) 25vw, 50vw" %}
         </div>
         <div class="text-xs font-bold text-stone-700 text-center">{{ work.label }}</div>
       </div>
@@ -92,8 +91,7 @@ subhead=copy.hero.subhead
 <section class="py-14 px-6 md:px-16">
   <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
     <div class="h-64 overflow-hidden">
-      <img src="{{ '/assets/images/careers/tablet-workflow.png' | relative_url }}"
-        alt="Electrician documenting work on a tablet" class="w-full h-full object-cover">
+      {% include photo.html src="/assets/images/careers/tablet-workflow.webp" alt="Electrician documenting work on a tablet" class="w-full h-full object-cover" sizes="(min-width: 768px) 50vw, 100vw" %}
     </div>
     <div>
       <div class="section-label">{{ copy.operating_culture.label }}</div>
