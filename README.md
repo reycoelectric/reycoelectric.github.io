@@ -51,3 +51,7 @@ To ensure links work across all environments, **always** use the `relative_url` 
 - `assets/css/output.css`: Generated CSS (do not edit directly)
 - `_config.yml`: Primary configuration
 - `_config_dev.yml`: Development overrides (local root)
+- `_checks/hiring.rb`: Checks the built job pages. It runs on every deploy and blocks the deploy if it fails.
+
+### Photos
+Use `{% include photo.html src=... alt=... class=... sizes=... %}`. Save each photo as WebP at up to 1600px wide (`name.webp`), with an 800px copy beside it (`name-800.webp`).

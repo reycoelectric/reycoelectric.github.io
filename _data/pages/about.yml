@@ -52,8 +52,8 @@ hq:
   text2: |
     Positioned in Southern Maryland, we're centrally located to serve DC,
     the Maryland suburbs, and Northern Virginia from a single dispatch point.
-  exterior_photo: "/assets/images/hq/exterior.png"
-  interior_photo: "/assets/images/hq/interior.png"
+  exterior_photo: "/assets/images/hq/exterior.webp"
+  interior_photo: "/assets/images/hq/interior.webp"
   caption: "Our new 10,000 sq ft HQ in Hughesville, MD"
   
 footer_cta:

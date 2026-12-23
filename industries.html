@@ -31,7 +31,7 @@ description: "Reyco serves restaurants, multifamily, government, retail, and hea
         <!-- Photo placeholder -->
         <div class="h-44 overflow-hidden">
           {% if industry.hero_image %}
-          <img src="{{ industry.hero_image | relative_url }}" alt="{{ industry.nav_label }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          {% include photo.html src=industry.hero_image alt=industry.nav_label class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" sizes="(min-width: 768px) 33vw, 100vw" %}
           {% else %}
           <div class="photo-placeholder w-full h-full"></div>
           {% endif %}

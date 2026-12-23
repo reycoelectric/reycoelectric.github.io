@@ -14,8 +14,7 @@ layout: default
 <section class="relative">
   <div class="bg-stone-800 h-52 md:h-64 overflow-hidden">
     {% if page.hero_image %}
-    <img src="{{ page.hero_image | relative_url }}" alt="{{ page.title }}"
-      class="w-full h-full object-cover opacity-40">
+    {% include photo.html src=page.hero_image alt=page.title class="w-full h-full object-cover opacity-40" sizes="100vw" eager=true %}
     {% else %}
     <div class="w-full h-full photo-placeholder opacity-50"></div>
     {% endif %}

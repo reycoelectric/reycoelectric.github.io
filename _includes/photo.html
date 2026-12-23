@@ -1,0 +1,11 @@
+{%- comment -%}
+  Responsive photo. Params: src, alt, class, sizes, eager (true for photos at the top of a page).
+  Offers the 800px copy (name-800.webp) to browsers when that file exists.
+{%- endcomment -%}
+{%- assign photo_path = include.src | remove: '..' -%}
+{%- assign small_path = photo_path | replace: '.webp', '-800.webp' -%}
+{%- assign small_file = nil -%}
+{%- if photo_path contains '.webp' -%}{%- assign small_file = site.static_files | where: "path", small_path | first -%}{%- endif -%}
+<img src="{{ photo_path | relative_url }}"
+  {%- if small_file %} srcset="{{ small_path | relative_url }} 800w, {{ photo_path | relative_url }} 1600w" sizes="{{ include.sizes | default: '100vw' }}"{% endif %} alt="{{ include.alt | escape }}"
+  {%- unless include.eager %} loading="lazy"{% endunless %} decoding="async" class="{{ include.class }}">

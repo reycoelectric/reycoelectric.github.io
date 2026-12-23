@@ -32,7 +32,7 @@ clients:
   - "Multi-location portfolio operators"
   - "Travel center and convenience operators"
 compliance_note: "Restaurant electrical work often intersects with health department requirements, hood suppression systems, and NSF-compliant equipment circuits. We understand the operational context — not just the electrical code."
-hero_image: ../assets/images/hero/restaurant.png
+hero_image: ../assets/images/hero/restaurant.webp
 related_photos:
   - ../assets/images/related/restaurant-1.png
 ---

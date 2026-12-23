@@ -124,13 +124,11 @@ subhead=copy.hero.subhead
   <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
     <div class="space-y-4">
       <div class="h-64 overflow-hidden">
-        <img src="{{ copy.hq.exterior_photo | relative_url }}" alt="{{ copy.hq.headline }}"
-          class="w-full h-full object-cover object-center">
+        {% include photo.html src=copy.hq.exterior_photo alt=copy.hq.headline class="w-full h-full object-cover object-center" sizes="(min-width: 768px) 50vw, 100vw" %}
       </div>
       <div class="grid grid-cols-2 gap-4">
         <div class="h-36 overflow-hidden">
-          <img src="{{ copy.hq.interior_photo | relative_url }}" alt="Reyco HQ lobby"
-            class="w-full h-full object-cover">
+          {% include photo.html src=copy.hq.interior_photo alt="Reyco HQ lobby" class="w-full h-full object-cover" sizes="(min-width: 768px) 25vw, 50vw" %}
         </div>
         <div class="bg-stone-50 border border-stone-200 p-5 flex items-center">
           <p class="text-xs font-semibold text-stone-500 uppercase tracking-widest leading-relaxed">{{ copy.hq.caption }}</p>

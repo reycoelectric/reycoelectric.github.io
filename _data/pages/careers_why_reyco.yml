@@ -38,13 +38,13 @@ work_variety:
   text: "One day you're troubleshooting an emergency at a restaurant. The next you're upgrading panels in a multifamily building. The week after, you're on a project at a government institution. This is not factory work."
   types:
     - label: "Emergency calls"
-      image: "/assets/images/careers/work-emergency.png"
+      image: "/assets/images/careers/work-emergency.webp"
     - label: "Panel upgrades"
-      image: "/assets/images/careers/work-panel-upgrades.png"
+      image: "/assets/images/careers/work-panel-upgrades.webp"
     - label: "EV charging installs"
-      image: "/assets/images/careers/work-ev-charging.png"
+      image: "/assets/images/careers/work-ev-charging.webp"
     - label: "Government projects"
-      image: "/assets/images/careers/work-government.png"
+      image: "/assets/images/careers/work-government.webp"
 
 operating_culture:
   label: "How We Operate"
